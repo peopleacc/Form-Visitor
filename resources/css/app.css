@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Login background: red gradient */
+.gradient-red {
+    background: linear-gradient(135deg, #ff5959 0%, #e60000 100%);
+}
+
+/* Fallback solid red when gradient not supported */
+.bg-red-fallback {
+    background-color: #e60000;
+}
+
+/* Login card: solid white background */
+.glass {
+    background-color: #ffffff;
+}
