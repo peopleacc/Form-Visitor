@@ -21,6 +21,8 @@ return new class extends Migration {
             $table->foreignId('card_id')->nullable()->constrained('cards')->nullOnDelete();
 
             $table->date('date');
+            $table->string('dept')->nullable();
+            $table->string('location')->nullable();
             $table->string('status')->nullable();
             $table->string('barcode')->nullable();
 

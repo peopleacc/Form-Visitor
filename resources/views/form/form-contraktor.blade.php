@@ -52,6 +52,8 @@
                 <div class="flex flex-col items-center text-center">
                     <img class="h-16 w-auto mb-3" src="{{ asset('image/kayaba-logo.png') }}" alt="Kayaba Logo">
                     <h1 class="text-2xl font-bold text-gray-800">Form Kunjungan</h1>
+                    <p class="text-sm text-gray-400">PT KAYABA INDONESIA</p>
+
                     <span
                         class="mt-2 inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium bg-red-100 text-red-700">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -60,7 +62,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
-                        Visitor
+                        Contraktor
                     </span>
                 </div>
             </header>
@@ -69,33 +71,49 @@
             <section class="p-8">
                 <form action="{{ route('form.store-visitor') }}" method="POST" class="space-y-5">
                     @csrf
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                    <!-- Name Field -->
-                    <div>
-                        <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                            Nama PT <span class="text-red-400">*</span>
-                        </label>
-                        <input type="text" name="name_PT" required
-                            class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                            placeholder="Masukkan nama lengkap Anda">
-                        @error('name_PT')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                            Nama Perusahaan <span class="text-red-400">*</span>
-                        </label>
-                        <input type="text" name="name_perusahaan" required
-                            class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                            placeholder="Masukkan nama lengkap Anda">
-                        @error('name_perusahaan')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
+                        <!-- Date Field -->
+                        <div>
+                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                Tanggal Kerja <span class="text-red-400">*</span>
+                            </label>
+                            <input type="date" name="tanggal" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800">
+                            @error('tanggal')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- Name Field -->
+                        <div>
+                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                Nama PT <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="nama_pt" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="Masukkan nama lengkap Anda">
+                            @error('name_pt')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                Nama Perusahaan <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="nama_pekerjaan" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="Masukkan nama lengkap Anda">
+                            @error('nama_pekerjaan')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
                     </div>
 
-                  
+
                     <!-- Company -->
+
                     <div>
                         <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
                             Area Pekerjaan <span class="text-red-400">*</span>
@@ -107,45 +125,88 @@
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
                     </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                    <!-- Address -->
-                    <div>
-                        <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                            User <span class="text-red-400">*</span>
-                        </label>
-                        <textarea name="user" rows="3" required
-                            class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800 resize-none"
-                            placeholder="User"></textarea>
-                        @error('user')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
+                        <div>
+                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                No Police <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="no_police" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="B 1234 ">
+                            @error('no_police')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                email <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="email" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="example@email.com">
+                            @error('email')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
                     </div>
 
-                      <!-- Two Column Grid -->
+                    <!-- Two Column Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
 
-                        <!-- Phone -->
                         <div>
                             <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                                Nama <span class="text-red-400">*</span>
+                                user Pic <span class="text-red-400">*</span>
                             </label>
-                            <input type="tel" name="Nama" required
+                            <input type="text" name="pic" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
                                 placeholder="08xxxxxxxxxx">
-                            @error('Nama')
+                            @error('pic')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                         <!-- Email -->
                         <div>
                             <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                                No Handphone <span class="text-red-400">*</span>
+                                Jumlah MP <span class="text-red-400">*</span>
                             </label>
-                            <input type="text" name="police" required
+                            <input type="number" name="jumlah_mp" min="0" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
                                 placeholder="Nomor Handphone">
-                            @error('police')
+                            @error('jumlah_mp')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+
+                        <!-- Phone -->
+                        <div>
+                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                Saffty Officer Name <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="safety_officer_nama" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="Name">
+                            @error('safety_officer_nama')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <!-- Email -->
+                        <div>
+                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                Saffty Officer No Telp <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="safety_officer_hp" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="Nomor Handphone">
+                            @error('safety_officer_hp')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
@@ -153,18 +214,6 @@
                     </div>
 
 
-                    <!-- Address -->
-                    <div>
-                        <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                            Paraf <span class="text-red-400">*</span>
-                        </label>
-                        <textarea name="paraf" rows="3" required
-                            class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800 resize-none"
-                            placeholder="Paraf pengunjung"></textarea>
-                        @error('paraf')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
 
                     <!-- Submit Button -->
                     <div class="pt-4">

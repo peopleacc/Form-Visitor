@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Models\Ct_hash;
+use App\Models\Handphone;
 
 class VisitorController extends Controller
 {
@@ -21,11 +23,9 @@ class VisitorController extends Controller
     public function form()
     {
         // ❌ dapaterment::all()->get()  → all() sudah return Collection, tidak perlu ->get()
-        $dept = Department::where('status', 1)
-            ->orderBy('department')
-            ->get();
 
-        return view('form.form-visitor', compact('dept'));
+
+        return view('form.form-visitor');
     }
 
     public function store(Request $request): RedirectResponse
@@ -38,28 +38,40 @@ class VisitorController extends Controller
             'no_telp_user' => 'required|string|max:15',
             'no_police' => 'nullable|string|max:500',
             'user_meeting' => 'required|string|max:500',
-            'institution' => 'required|string|max:500',
             'keperluan' => 'required|string|max:500',
             'jumlah_pengunjung' => 'required|integer|min:1|max:500',
             'tanggal_masuk' => 'required|date',
-            'dept' => 'required',
             'penting' => 'required|accepted',
         ]);
 
+        $handphone = Handphone::select('npk')
+            ->where('no_hp', $validated['no_telp_user'])
+            ->first();
+
+
+        if (!$handphone) {
+            return redirect()->back()->withInput()->with('error', 'Nomor HP tidak ditemukan.');
+        }
+
+        $dept = Ct_hash::select('dept')
+            ->where('npk', $handphone->npk)
+            ->value('dept'); // langsung ambil nilai string-nya
+
+        if (!$dept) {
+            return redirect()->back()->withInput()->with('error', 'Department tidak ditemukan.');
+        }
 
         try {
-            DB::transaction(function () use ($validated) {
+            DB::transaction(function () use ($validated, $dept) {  // tambah $dept di sini
                 $visitor = Visitor::create([
                     'full_name' => $validated['name_tamu'],
                     'email' => $validated['email'],
-                    'Alamat' => $validated['Alamat'],
+                    'alamat' => $validated['Alamat'],
                     'no_telp' => $validated['no_telp'],
                     'no_kendaraan' => $validated['no_police'] ?? null,
                     'yang_ditemui' => $validated['user_meeting'],
-                    'institution' => $validated['institution'],
                     'urusan' => $validated['keperluan'],
                     'jumlah' => $validated['jumlah_pengunjung'],
-
                     'tanggal' => $validated['tanggal_masuk'],
                 ]);
 
@@ -71,9 +83,9 @@ class VisitorController extends Controller
 
                 Transaction::create([
                     'visitor_id' => $visitor->id,
-                    'status' => 'Pending',
+                    'status' => 'waiting',
                     'type' => 'visitor',
-                    'dept' => $validated['dept'],
+                    'dept' => $dept,
                     'no_hp' => $validated['no_telp'],
                     'user_meeting' => $validated['user_meeting'],
                     'name' => $validated['name_tamu'],
