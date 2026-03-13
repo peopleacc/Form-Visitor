@@ -12,9 +12,8 @@ class Vendor extends Model
 	protected $table = 'vendors';
 
 	protected $fillable = [
-		'tanggal',
 		'nama_pt',
-		'nama_pekerjaan',
+		'nama_perusahaan',
 		'area_pekerjaan',
 		'email',
 		'tanggal_masuk',

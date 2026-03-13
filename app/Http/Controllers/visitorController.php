@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 use App\Models\Ct_hash;
 use App\Models\Handphone;
 
@@ -31,18 +32,32 @@ class VisitorController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name_tamu' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'Alamat' => 'required|string|max:500',
+            'name_tamu' => 'required|string|max:100',
+            'email' => 'required|email|max:150',
+            'Alamat' => 'required|string|max:255',
             'no_telp' => 'required|string|max:15',
             'no_telp_user' => 'required|string|max:15',
-            'no_police' => 'nullable|string|max:500',
-            'user_meeting' => 'required|string|max:500',
-            'keperluan' => 'required|string|max:500',
-            'jumlah_pengunjung' => 'required|integer|min:1|max:500',
+            'no_police' => 'nullable|string|max:15',
+            'user_meeting' => 'required|string|max:100',
+            'keperluan' => 'required|string|max:200',
+            'jumlah_pengunjung' => 'required|integer|min:1|max:20',
             'tanggal_masuk' => 'required|date',
             'penting' => 'required|accepted',
+            'foto' => 'nullable|string|max:255',
         ]);
+
+        $limiterKey = 'store-visitor:' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($limiterKey, 3)) {
+            $seconds = RateLimiter::availableIn($limiterKey);
+            $minutes = ceil($seconds / 60);
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', "Terlalu banyak permintaan. Anda sudah submit form lebih dari 3 kali. Silakan coba lagi dalam {$minutes} menit.");
+        }
+
+        RateLimiter::hit($limiterKey, 60 * 60); // 60 minutes
 
         $handphone = Handphone::select('npk')
             ->where('no_hp', $validated['no_telp_user'])
@@ -75,11 +90,14 @@ class VisitorController extends Controller
                     'tanggal' => $validated['tanggal_masuk'],
                 ]);
 
-                Notifikasi::create([
-                    'visitor_id' => $visitor->id,
-                    'no_hp' => $validated['no_telp_user'],
-                    'message' => $this->buildNotificationMessage($validated),
-                ]);
+                Notifikasi::create(
+                    [
+                        'visitor_id' => $visitor->id,
+                        'user_meeting' => $validated['user_meeting'],
+                        'no_hp' => $validated['no_telp_user'],
+                        'message' => $this->buildNotificationMessage($validated),
+                    ]
+                );
 
                 Transaction::create([
                     'visitor_id' => $visitor->id,
@@ -91,6 +109,7 @@ class VisitorController extends Controller
                     'name' => $validated['name_tamu'],
                     'purpose' => $validated['keperluan'],
                     'date' => now(),
+                    'foto' => !empty($validated['foto']) ? base64_decode(preg_replace('#^data:image/\w+;base64,#i', '', $validated['foto'])) : null,
                 ]);
 
                 Log::info('Visitor created successfully', [

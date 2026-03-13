@@ -69,21 +69,28 @@
 
             <!-- Form -->
             <section class="p-8">
-                <form action="{{ route('form.store-visitor') }}" method="POST" class="space-y-5">
+                {{-- Error Alert --}}
+                @if(session('error'))
+                    <div class="mb-5 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+                        <div class="p-2 bg-red-100 rounded-lg shrink-0">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-red-800">Mohon Maaf</h4>
+                            <p class="text-sm text-red-600 mt-0.5">{{ session('error') }}</p>
+                        </div>
+                    </div>
+                @endif
+
+                <form action="{{ route('form.store-contraktor') }}" method="POST" class="space-y-5" id="contraktorForm"
+                    enctype="multipart/form-data">
                     @csrf
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                        <!-- Date Field -->
-                        <div>
-                            <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                                Tanggal Kerja <span class="text-red-400">*</span>
-                            </label>
-                            <input type="date" name="tanggal" required
-                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800">
-                            @error('tanggal')
-                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
+
 
                         <!-- Name Field -->
                         <div>
@@ -92,7 +99,7 @@
                             </label>
                             <input type="text" name="nama_pt" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                                placeholder="Masukkan nama lengkap Anda">
+                                placeholder="Masukkan nama lengkap Perusahaan">
                             @error('name_pt')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
@@ -101,10 +108,10 @@
                             <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
                                 Nama Perusahaan <span class="text-red-400">*</span>
                             </label>
-                            <input type="text" name="nama_pekerjaan" required
+                            <input type="text" name="nama_perusahaan" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                                placeholder="Masukkan nama lengkap Anda">
-                            @error('nama_pekerjaan')
+                                placeholder="Masukkan nama lengkap PT">
+                            @error('nama_perusahaan')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
@@ -113,33 +120,19 @@
 
 
                     <!-- Company -->
-
-                    <div>
-                        <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                            Area Pekerjaan <span class="text-red-400">*</span>
-                        </label>
-                        <input type="text" name="area_pekerjaan" required
-                            class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                            placeholder="Area pekerjaan">
-                        @error('area_pekerjaan')
-                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
                         <div>
                             <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
-                                No Police <span class="text-red-400">*</span>
+                                Area Pekerjaan <span class="text-red-400">*</span>
                             </label>
-                            <input type="text" name="no_police" required
+                            <input type="text" name="area_pekerjaan" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                                placeholder="B 1234 ">
-                            @error('no_police')
+                                placeholder="Area pekerjaan">
+                            @error('area_pekerjaan')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
-
-                        <!-- Email -->
                         <div>
                             <label class="block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
                                 email <span class="text-red-400">*</span>
@@ -151,6 +144,36 @@
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
+                    </div>
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <label class=" block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                No Police <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="no_police" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="B 1234 ">
+                            @error('no_police')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label class=" block text-xs font-semibold text-red-600 uppercase tracking-wider mb-2">
+                                Tanggal <span class="text-red-400">*</span>
+                            </label>
+                            <input type="date" name="tanggal" required
+                                class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
+                                placeholder="B 1234 ">
+                            @error('tanggal')
+                                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+
 
                     </div>
 
@@ -164,7 +187,7 @@
                             </label>
                             <input type="text" name="pic" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                                placeholder="08xxxxxxxxxx">
+                                placeholder="Nama Lengkap Pic">
                             @error('pic')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
@@ -176,7 +199,7 @@
                             </label>
                             <input type="number" name="jumlah_mp" min="0" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                                placeholder="Nomor Handphone">
+                                placeholder="">
                             @error('jumlah_mp')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
@@ -193,7 +216,7 @@
                             </label>
                             <input type="text" name="safety_officer_nama" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                                placeholder="Name">
+                                placeholder="Nama Lengkap Safety Officer">
                             @error('safety_officer_nama')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
@@ -205,14 +228,109 @@
                             </label>
                             <input type="text" name="safety_officer_hp" required
                                 class="input-field w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent text-gray-800"
-                                placeholder="Nomor Handphone">
+                                placeholder="08xxxxxxxxxxx">
                             @error('safety_officer_hp')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
                         </div>
 
                     </div>
+                    <!-- Email -->
 
+
+
+
+                    {{-- Camera Section --}}
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-1 h-5 bg-red-600 rounded-full"></div>
+                            <h3 class="text-xs font-semibold text-red-600 uppercase tracking-wider">Foto Muka</h3>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+                            <div class="relative w-full aspect-[4/3] bg-black rounded-xl overflow-hidden"
+                                id="cameraContainer">
+                                <video id="cameraPreview" autoplay playsinline
+                                    class="w-full h-full object-cover"></video>
+                                <img id="photoResult" class="w-full h-full object-cover hidden" alt="Foto">
+                                <div id="cameraPlaceholder"
+                                    class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 bg-gray-100">
+                                    <svg class="w-12 h-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <p class="text-sm">Klik tombol di bawah untuk membuka kamera</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="btnOpenCamera"
+                                    class="flex-1 min-w-[120px] py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    Buka Kamera
+                                </button>
+                                <button type="button" id="btnSwitchCamera"
+                                    class="py-2.5 px-4 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2 hidden">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Ganti Kamera
+                                </button>
+                                <button type="button" id="btnCapture"
+                                    class="flex-1 min-w-[120px] py-2.5 px-4 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2 hidden">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                                        <circle cx="12" cy="12" r="4" fill="currentColor" />
+                                    </svg>
+                                    Ambil Foto
+                                </button>
+                                <button type="button" id="btnRetake"
+                                    class="flex-1 min-w-[120px] py-2.5 px-4 bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2 hidden">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Foto Ulang
+                                </button>
+                            </div>
+
+                            <input type="hidden" name="foto" id="fotoInput">
+                            <canvas id="cameraCanvas" class="hidden"></canvas>
+                        </div>
+                    </div>
+
+                    {{-- Confirmation --}}
+                    <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="confirmationCheck" required name="penting"
+                                class="mt-0.5 w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500 shrink-0 cursor-pointer accent-red-600">
+                            <label for="confirmationCheck" class="text-sm text-gray-600 leading-relaxed cursor-pointer">
+                                Saya menyatakan bahwa data yang saya isi adalah benar dan dapat
+                                dipertanggungjawabkan. Saya menyetujui bahwa data ini akan disimpan
+                                dan digunakan sesuai dengan kebijakan privasi perusahaan.
+                            </label>
+                        </div>
+
+                        <div class="flex items-center gap-2 p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                            <svg class="w-4 h-4 text-blue-500 shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-xs text-blue-600">
+                                Data yang Anda berikan akan disimpan dalam sistem kami dan hanya akan
+                                digunakan untuk keperluan administrasi kunjungan.
+                            </span>
+                        </div>
+                    </div>
 
 
                     <!-- Submit Button -->
@@ -243,5 +361,77 @@
         </div>
     </div>
 </body>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const video = document.getElementById('cameraPreview');
+        const canvas = document.getElementById('cameraCanvas');
+        const photoResult = document.getElementById('photoResult');
+        const placeholder = document.getElementById('cameraPlaceholder');
+        const fotoInput = document.getElementById('fotoInput');
+        const btnOpen = document.getElementById('btnOpenCamera');
+        const btnSwitch = document.getElementById('btnSwitchCamera');
+        const btnCapture = document.getElementById('btnCapture');
+        const btnRetake = document.getElementById('btnRetake');
+
+        let currentStream = null;
+        let facingMode = 'user';
+
+        async function startCamera() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(t => t.stop());
+            }
+            try {
+                currentStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+                    audio: false
+                });
+                video.srcObject = currentStream;
+                video.classList.remove('hidden');
+                photoResult.classList.add('hidden');
+                placeholder.classList.add('hidden');
+                btnOpen.classList.add('hidden');
+                btnCapture.classList.remove('hidden');
+                btnSwitch.classList.remove('hidden');
+                btnRetake.classList.add('hidden');
+            } catch (err) {
+                alert('Tidak dapat mengakses kamera. Pastikan izin kamera sudah diaktifkan.');
+                console.error(err);
+            }
+        }
+
+        btnOpen.addEventListener('click', startCamera);
+
+        btnSwitch.addEventListener('click', function () {
+            facingMode = facingMode === 'user' ? 'environment' : 'user';
+            startCamera();
+        });
+
+        btnCapture.addEventListener('click', function () {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            photoResult.src = dataUrl;
+            fotoInput.value = dataUrl;
+
+            if (currentStream) {
+                currentStream.getTracks().forEach(t => t.stop());
+            }
+            video.classList.add('hidden');
+            photoResult.classList.remove('hidden');
+            btnCapture.classList.add('hidden');
+            btnSwitch.classList.add('hidden');
+            btnRetake.classList.remove('hidden');
+            btnOpen.classList.add('hidden');
+        });
+
+        btnRetake.addEventListener('click', function () {
+            fotoInput.value = '';
+            photoResult.src = '';
+            startCamera();
+        });
+    });
+</script>
 
 </html>

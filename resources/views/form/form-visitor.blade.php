@@ -70,7 +70,24 @@
             </header>
             {{-- Form --}}
             <section class="px-8 py-7 mt-4">
-                <form action="{{ route('form.store-visitor') }}" method="POST" class="space-y-5" id="visitorForm">
+                {{-- Error Alert --}}
+                @if(session('error'))
+                    <div class="mb-5 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+                        <div class="p-2 bg-red-100 rounded-lg shrink-0">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-red-800">Mohon Maaf</h4>
+                            <p class="text-sm text-red-600 mt-0.5">{{ session('error') }}</p>
+                        </div>
+                    </div>
+                @endif
+
+                <form action="{{ route('form.store-visitor') }}" method="POST" class="space-y-5" id="visitorForm"
+                    enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="user_id" value="{{ auth()->user()->id ?? '' }}">
 
@@ -299,6 +316,73 @@
                         </div>
                     </div>
 
+                    {{-- Camera Section --}}
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-1 h-5 bg-red-600 rounded-full"></div>
+                            <h3 class="text-sm font-semibold text-red-500">Foto Pengunjung</h3>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+                            <div class="relative w-full aspect-[4/3] bg-black rounded-xl overflow-hidden"
+                                id="cameraContainer">
+                                <video id="cameraPreview" autoplay playsinline
+                                    class="w-full h-full object-cover"></video>
+                                <img id="photoResult" class="w-full h-full object-cover hidden" alt="Foto">
+                                <div id="cameraPlaceholder"
+                                    class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 bg-gray-100">
+                                    <svg class="w-12 h-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <p class="text-sm">Klik tombol di bawah untuk membuka kamera</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="btnOpenCamera"
+                                    class="flex-1 min-w-[120px] py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    Buka Kamera
+                                </button>
+                                <button type="button" id="btnSwitchCamera"
+                                    class="py-2.5 px-4 bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2 hidden">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Ganti Kamera
+                                </button>
+                                <button type="button" id="btnCapture"
+                                    class="flex-1 min-w-[120px] py-2.5 px-4 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2 hidden">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10" stroke-width="2" />
+                                        <circle cx="12" cy="12" r="4" fill="currentColor" />
+                                    </svg>
+                                    Ambil Foto
+                                </button>
+                                <button type="button" id="btnRetake"
+                                    class="flex-1 min-w-[120px] py-2.5 px-4 bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium rounded-xl transition-all duration-200 flex items-center justify-center gap-2 hidden">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Foto Ulang
+                                </button>
+                            </div>
+
+                            <input type="hidden" name="foto" id="fotoInput">
+                            <canvas id="cameraCanvas" class="hidden"></canvas>
+                        </div>
+                    </div>
+
                     {{-- Confirmation --}}
                     <div class="p-4 bg-gray-50 rounded-xl border border-gray-200 space-y-3">
                         <div class="flex items-start gap-3">
@@ -441,6 +525,76 @@
                 confirmationCheck.classList.add('ring-2', 'ring-red-500');
                 setTimeout(() => confirmationCheck.classList.remove('ring-2', 'ring-red-500'), 3000);
             }
+
+            // ========== Camera Logic ==========
+            const video = document.getElementById('cameraPreview');
+            const canvas = document.getElementById('cameraCanvas');
+            const photoResult = document.getElementById('photoResult');
+            const placeholder = document.getElementById('cameraPlaceholder');
+            const fotoInput = document.getElementById('fotoInput');
+            const btnOpen = document.getElementById('btnOpenCamera');
+            const btnSwitch = document.getElementById('btnSwitchCamera');
+            const btnCapture = document.getElementById('btnCapture');
+            const btnRetake = document.getElementById('btnRetake');
+
+            let currentStream = null;
+            let facingMode = 'user'; // 'user' = depan, 'environment' = belakang
+
+            async function startCamera() {
+                if (currentStream) {
+                    currentStream.getTracks().forEach(t => t.stop());
+                }
+                try {
+                    currentStream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+                        audio: false
+                    });
+                    video.srcObject = currentStream;
+                    video.classList.remove('hidden');
+                    photoResult.classList.add('hidden');
+                    placeholder.classList.add('hidden');
+                    btnOpen.classList.add('hidden');
+                    btnCapture.classList.remove('hidden');
+                    btnSwitch.classList.remove('hidden');
+                    btnRetake.classList.add('hidden');
+                } catch (err) {
+                    alert('Tidak dapat mengakses kamera. Pastikan izin kamera sudah diaktifkan.');
+                    console.error(err);
+                }
+            }
+
+            btnOpen.addEventListener('click', startCamera);
+
+            btnSwitch.addEventListener('click', function () {
+                facingMode = facingMode === 'user' ? 'environment' : 'user';
+                startCamera();
+            });
+
+            btnCapture.addEventListener('click', function () {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                photoResult.src = dataUrl;
+                fotoInput.value = dataUrl;
+
+                // Stop camera
+                if (currentStream) {
+                    currentStream.getTracks().forEach(t => t.stop());
+                }
+                video.classList.add('hidden');
+                photoResult.classList.remove('hidden');
+                btnCapture.classList.add('hidden');
+                btnSwitch.classList.add('hidden');
+                btnRetake.classList.remove('hidden');
+                btnOpen.classList.add('hidden');
+            });
+
+            btnRetake.addEventListener('click', function () {
+                fotoInput.value = '';
+                photoResult.src = '';
+                startCamera();
+            });
         });
     </script>
 </body>

@@ -25,7 +25,8 @@ class Transaction extends Model
         'check_out',
         'purpose',
         'type',
-        'barcode'
+        'barcode',
+        'foto',
     ];
     public function visitor_1(): BelongsTo
     {

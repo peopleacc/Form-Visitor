@@ -18,8 +18,6 @@ return new class extends Migration {
             $table->string('yang_ditemui')->nullable();
             $table->string('urusan')->nullable();
             $table->unsignedInteger('jumlah')->nullable();
-
-            $table->string('batch')->nullable();
             $table->timestamps();
 
         });

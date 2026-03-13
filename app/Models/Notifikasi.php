@@ -8,6 +8,7 @@ class Notifikasi extends Model
 {
     protected $table = "notifikasis";
     protected $fillable = [
+        'user_meeting',
         'visitor_id',
         'vendor_id',
         'no_hp',
